@@ -1,0 +1,33 @@
+{
+  "name": "sochi-ai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "concurrently --kill-others --names api,web \"node --env-file-if-exists=.env sochi/server/index.mjs\" \"vite --config sochi.vite.config.mjs\"",
+    "build": "vite build --config sochi.vite.config.mjs",
+    "start": "node --env-file-if-exists=.env sochi/server/index.mjs",
+    "dev:sochi": "npm run dev",
+    "build:sochi": "npm run build",
+    "start:sochi": "npm run start",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.2.0",
+    "express": "^5.1.0",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^0.577.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-markdown": "^10.1.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.0.0",
+    "concurrently": "^9.1.2",
+    "vite": "^8.0.0"
+  }
+}
